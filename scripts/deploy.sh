@@ -73,7 +73,7 @@ PREVIOUS_CONTAINER="zero-downtime-$PREVIOUS_TARGET"
 PREVIOUS_RESPONSE="$(docker exec "$PREVIOUS_CONTAINER" \
     python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/version').read().decode())")"
 
-PREVIOUS_VERSION="$(python -c 'import json,sys; print(json.loads(sys.argv[1])["version"])' "$PREVIOUS_RESPONSE")"
+PREVIOUS_VERSION="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["version"])' "$PREVIOUS_RESPONSE")"
 
 echo "Previous backend: $PREVIOUS_TARGET"
 echo "Previous version: $PREVIOUS_VERSION"
