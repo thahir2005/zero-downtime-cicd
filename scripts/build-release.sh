@@ -20,6 +20,12 @@ IMAGE_NAME="zero-downtime-api"
 IMAGE_TAG="release-${SHORT_SHA}"
 IMAGE_REF="${IMAGE_NAME}:${IMAGE_TAG}"
 
+if docker image inspect "$IMAGE_REF" >/dev/null 2>&1; then
+    echo "ERROR: Release image already exists: $IMAGE_REF"
+    echo "Refusing to overwrite an existing release tag."
+    exit 1
+fi
+
 SOURCE_URL="$(git config --get remote.origin.url)"
 
 echo "Git commit: $GIT_SHA"

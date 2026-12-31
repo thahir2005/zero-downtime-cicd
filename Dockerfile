@@ -19,11 +19,13 @@ RUN python -m pip install \
 FROM python:3.14-slim AS runtime
 
 # Python runtime configuration
+ARG APP_VERSION=development
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     APP_NAME=zero-downtime-api \
-    APP_VERSION=blue-v1 \
-    APP_ENV=production
+    APP_VERSION=${APP_VERSION} \
+    APP_ENV=production  
 
 WORKDIR /app
 
