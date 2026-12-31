@@ -34,6 +34,7 @@ echo "Release image: $IMAGE_REF"
 echo "===== BUILD IMMUTABLE RELEASE IMAGE ====="
 
 docker build \
+    --build-arg "APP_VERSION=${IMAGE_TAG}" \
     --label "org.opencontainers.image.revision=${GIT_SHA}" \
     --label "org.opencontainers.image.source=${SOURCE_URL}" \
     --label "org.opencontainers.image.title=${IMAGE_NAME}" \
